@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alina Jasmine | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #FFF9F6;
+            color: #514653;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #F3EAF3;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(90,60,90,0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: #A47C96;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #665566;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #BD829E;
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #B47D99;
+            margin-bottom: 45px;
+        }
+
+        /* HOME */
+
+        #home {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #FCE8E8, #EEE5F6, #E5F0F5);
+        }
+
+        .home-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            margin: 25px 0 15px;
+            color: #665566;
+        }
+
+        .home-content h1 span {
+            color: #B47D99;
+        }
+
+        .home-content h3 {
+            font-size: 19px;
+            color: #96738C;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .home-content p {
+            color: #756777;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        .profile {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E9C8D9, #D9C9ED);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: white;
+            margin: auto;
+            border: 5px solid white;
+            box-shadow: 0 5px 25px rgba(150,100,140,0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 30px;
+            background: #C79BB5;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #A77E9B;
+            transform: translateY(-4px);
+        }
+
+        /* ABOUT */
+
+        #about {
+            text-align: center;
+        }
+
+        #about p {
+            max-width: 850px;
+            margin: auto;
+            color: #756777;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        /* CARDS */
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #F0E2EB;
+            box-shadow: 0 5px 18px rgba(130,90,120,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(170,120,160,0.16);
+            border-color: #D9B8D0;
+        }
+
+        .card h3 {
+            color: #AC7F9C;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            color: #786B78;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .emoji {
+            font-size: 40px;
+        }
+
+        /* SKILLS */
+
+        #skills {
+            background: #F5EEF5;
+        }
+
+        .skill {
+            margin-bottom: 25px;
+        }
+
+        .skill p {
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #715E70;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            background: #E5D9E5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #D8AFC9, #B9A4D5);
+            border-radius: 20px;
+        }
+
+        /* PROJECTS */
+
+        .project-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #B47D99;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            color: #805C78;
+        }
+
+        /* CERTIFICATES */
+
+        #certificates {
+            background: #FAF0F0;
+        }
+
+        .certificate-card {
+            min-height: 170px;
+        }
+
+        /* HOBBIES */
+
+        #hobby {
+            background: #F9F4EA;
+        }
+
+        /* CONTACT */
+
+        #contact {
+            text-align: center;
+            background: #EEE5F1;
+        }
+
+        #contact p {
+            color: #756777;
+            margin: 15px 0;
+        }
+
+        .social {
+            margin-top: 25px;
+        }
+
+        .social a {
+            display: inline-block;
+            margin: 8px;
+            color: #775F75;
+            text-decoration: none;
+            background: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            box-shadow: 0 3px 12px rgba(100,70,100,0.08);
+            transition: 0.3s;
+        }
+
+        .social a:hover {
+            background: #C79BB5;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* CLICKABLE PROJECT CARDS */
+
+        .project-card {
+            display: block;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #F0E2EB;
+            box-shadow: 0 5px 18px rgba(130,90,120,0.07);
+            transition: 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(170,120,160,0.16);
+            border-color: #D9B8D0;
+        }
+
+        .project-card h3 {
+            color: #AC7F9C;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .project-card p {
+            color: #786B78;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .project-card .emoji {
+            font-size: 40px;
+        }
+
+        .project-card .project-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #B47D99;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #E9DDE9;
+            color: #796879;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .home-content h1 {
+                font-size: 36px;
+            }
+
+            .home-content h3 {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .heading {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+
+        <div class="logo">Alina.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#hobby">Hobby</a>
+            <a href="#education">Education</a>
+            <a href="#web-projects">Web Projects</a>
+            <a href="#contact">Contact</a>
+            <a href="#certificates">Certificates</a>
+        </nav>
+
+    </header>
+
+    <!-- HOME -->
+
+    <section id="home">
+
+        <div class="home-content">
+
+            <div class="profile">AJ</div>
+
+            <h1>Hello, I'm <span>Alina Jasmine</span></h1>
+
+            <h3>B.Tech Student | Creative Developer | Tech Enthusiast</h3>
+
+            <p>
+                Welcome to my personal portfolio! I am passionate about
+                technology, programming and creativity. I love learning
+                new skills and building projects that help me grow.
+            </p>
+
+            <a href="#about" class="btn">Explore My Portfolio</a>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="heading">About Me</h2>
+
+        <p>
+            I am Alina Jasmine, a B.Tech student with a strong interest
+            in programming and web development. I enjoy exploring new
+            technologies, solving problems and developing creative
+            solutions. I am continuously improving my technical skills
+            through practical learning and projects. My goal is to become
+            a skilled developer and create meaningful digital experiences.
+        </p>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2 class="heading">My Education</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <div class="emoji">🏫</div>
+                <h3>School Education</h3>
+                <p>Completed my school education from KV, Chattisgarh</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📚</div>
+                <h3>Intermediate</h3>
+                <p>Completed my intermediate education from Sri Chaitanya College, Hyd</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎓</div>
+                <h3>B.Tech</h3>
+                <p>Bachelor of Technology<br>
+                Currently Pursuing from KL University, Hyd</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="heading">My Skills</h2>
+
+        <div style="max-width:700px; margin:auto;">
+
+            <div class="skill">
+                <p>Java</p>
+                <div class="progress">
+                    <span style="width:70%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>HTML</p>
+                <div class="progress">
+                    <span style="width:85%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>CSS</p>
+                <div class="progress">
+                    <span style="width:75%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="progress">
+                    <span style="width:60%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>React</p>
+                <div class="progress">
+                    <span style="width:40%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Data Structures</p>
+                <div class="progress">
+                    <span style="width:55%"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOBBIES -->
+
+    <section id="hobby">
+
+        <h2 class="heading">Hobbies & Interests</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <div class="emoji">🎨</div>
+                <h3>Creative Activities</h3>
+                <p>I enjoy expressing my creativity through different activities.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">💻</div>
+                <h3>Coding</h3>
+                <p>I enjoy learning programming and solving coding problems.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🌍</div>
+                <h3>Exploring</h3>
+                <p>I like exploring new technologies and learning new things.</p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">📖</div>
+                <h3>Learning</h3>
+                <p>I enjoy gaining knowledge and improving my skills.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WEB DEVELOPMENT PROJECTS -->
+
+    <section id="web-projects">
+
+        <h2 class="heading">My Web Development Projects</h2>
+
+        <div class="container">
+
+            <!-- HTML PROJECT -->
+
+            <a href="http://127.0.0.1:5500/Practicing%20HTML/Forms.html"
+               target="_blank"
+               class="project-card">
+
+                <div class="emoji">🌐</div>
+                <h3>HTML Projects</h3>
+                <p>
+                    Explore my HTML projects and website structures.
+                    Click here to view my project.
+                </p>
+                <span class="project-link">View Project ↗</span>
+
+            </a>
+
+            <!-- CSS PROJECT -->
+
+            <a href="http://127.0.0.1:5500/CSS%20Project/ShoppingPage.html"
+               target="_blank"
+               class="project-card">
+
+                <div class="emoji">🎨</div>
+                <h3>CSS Projects</h3>
+                <p>
+                    Explore my CSS designs, styling and
+                    creative web layouts.
+                </p>
+                <span class="project-link">View Project ↗</span>
+
+            </a>
+
+            <!-- JAVASCRIPT PROJECT -->
+
+            <a href="http://127.0.0.1:5500/Practicing%20JavaScript/StudentCalculator.html"
+               target="_blank"
+               class="project-card">
+
+                <div class="emoji">💻</div>
+                <h3>JavaScript Projects</h3>
+                <p>
+                    Explore my interactive projects and
+                    JavaScript applications.
+                </p>
+                <span class="project-link">View Project ↗</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATES -->
+
+    <section id="certificates">
+
+        <h2 class="heading">Certificates & Achievements</h2>
+
+        <div class="container">
+
+            <div class="card certificate-card">
+                <div class="emoji">🌐</div>
+                <h3>IoT & Arduino</h3>
+                <p>
+                    Build Smart Devices Professional Certificate.
+                    Issued by Bang Ti Lenydoor Learning Academy.
+                    December 4, 2026.
+                </p>
+                <a href="Alina IOT Certificate(1).pdf"
+                   target="_blank"
+                   class="project-link">
+                    View Certificate ↗
+                </a>
+            </div>
+
+            <div class="card certificate-card">
+                <div class="emoji">☕</div>
+                <h3>OOPs in Java</h3>
+                <p>
+                    Successfully completed the OOPs in Java
+                    certification.
+                    October 7, 2026.
+                </p>
+                <a href="Java certificate OOPS(1).pdf"
+                   target="_blank"
+                   class="project-link">
+                    View Certificate ↗
+                </a>
+            </div>
+
+            <div class="card certificate-card">
+                <div class="emoji">📐</div>
+                <h3>Discrete Structures</h3>
+                <p>
+                    CS202: Discrete Structures.
+                    Issued by Saylor University.
+                    September 28, 2026.
+                    Course duration: 44 hours.
+                </p>
+                <a href="Maths Certificate(1).pdf"
+                   target="_blank"
+                   class="project-link">
+                    View Certificate ↗
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="heading">Let's Connect</h2>
+
+        <p>
+            I am always interested in learning, building and
+            exploring new opportunities.
+        </p>
+
+        <p>Let's connect and create something meaningful!</p>
+
+        <div class="social">
+
+            <a href="mailto:alina.jasmine@klh.edu.in">📩 Email Me</a>
+
+            <a href="https://github.com/Al23ina123" target="_blank">GitHub</a>
+
+            <a href="https://www.linkedin.com/in/alina-jasmine-9a6330449/" target="_blank">LinkedIn</a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Alina Jasmine | Designed & Developed by Me</p>
+    </footer>
+
+   
+
+</body>
+</html>
